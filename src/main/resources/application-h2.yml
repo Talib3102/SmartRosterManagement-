@@ -1,0 +1,15 @@
+# Optional zero-setup embedded H2 profile (useful for quick local demos without MySQL)
+# Run with: java -jar target/smart-roster.jar --spring.profiles.active=h2
+spring:
+  datasource:
+    url: jdbc:h2:mem:smart_roster;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: root
+    password: root
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
